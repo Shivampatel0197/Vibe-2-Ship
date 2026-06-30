@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Force HTTPS-only and block all unencrypted cleartext traffic globally -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Pin certificate for Google APIs to prevent MITM attacks -->
+    <domain-config>
+        <domain includeSubdomains="true">googleapis.com</domain>
+        <domain includeSubdomains="true">generativelanguage.googleapis.com</domain>
+        <pin-set expiration="2027-12-31">
+            <!-- GlobalSign Root CA - used heavily by Google services -->
+            <pin digest="SHA-256">iie7gIY1Btzo17X3B97FTg8tF156mO99v5H8v6X6hsU=</pin>
+            <!-- Google Trust Services (GTS) Root CA -->
+            <pin digest="SHA-256">hxqOC55Un624G3dEisv92IIdS8GdfQ7K1FpC599mBf0=</pin>
+            <!-- Backup Pin -->
+            <pin digest="SHA-256">Vjs8r4z+80wjN4ZPIYYmq5VCIgM0RLGP1987dOM7Ipw=</pin>
+        </pin-set>
+    </domain-config>
+</network-security-config>

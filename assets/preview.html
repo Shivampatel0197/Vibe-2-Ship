@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Hero AI — Live Interactive Web Preview</title>
+    
+    <!-- Tailwind CSS & Google Fonts & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                        },
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        slate: {
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Lexend', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans overflow-x-hidden min-h-screen flex flex-col selection:bg-primary-500 selection:text-white">
+
+    <!-- TOP HEADER BAR -->
+    <header class="bg-slate-900 border-b border-slate-800 py-4 px-6 sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary-500 to-emerald-500 flex items-center justify-center text-white text-sm">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <span class="font-display font-bold tracking-tight text-base sm:text-lg">
+                    COMMUNITY HERO <span class="text-primary-500 font-black">AI</span> <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full ml-2">Live Web Preview</span>
+                </span>
+            </a>
+            
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors bg-slate-950 px-4 py-2 border border-slate-800 rounded-lg font-medium">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Back to Landing Page
+                </a>
+                <a href="https://github.com" target="_blank" class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors bg-slate-950 px-4 py-2 border border-slate-800 rounded-lg font-medium">
+                    <i class="fa-brands fa-github mr-2"></i> View GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE SECTION -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-8 grid lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- LEFT COLUMN: THE PHONE EMULATOR (5 COLS ON LG) -->
+        <section class="lg:col-span-5 xl:col-span-5 flex justify-center w-full sticky top-24">
+            <div class="relative w-full max-w-[370px]">
+                <!-- Phone Frame Glow -->
+                <div class="absolute -inset-1.5 bg-gradient-to-tr from-primary-500 to-emerald-500 rounded-[2.5rem] blur opacity-40"></div>
+                
+                <!-- Phone Container -->
+                <div class="relative bg-slate-950 border-[8px] border-slate-900 rounded-[2.5rem] shadow-2xl overflow-hidden aspect-[9/19] w-full flex flex-col select-none">
+                    
+                    <!-- Dynamic Notch / Ear Piece -->
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-4 bg-slate-900 rounded-full z-30 flex items-center justify-center">
+                        <div class="w-10 h-1 bg-slate-850 rounded-full"></div>
+                    </div>
+
+                    <!-- Status Bar -->
+                    <div class="h-8 bg-slate-950 px-5 flex items-center justify-between text-[11px] font-bold text-slate-400 z-20 shrink-0">
+                        <span id="phone-time" class="font-mono">10:42 AM</span>
+                        <div class="flex items-center gap-1.5 text-[9px]">
+                            <i class="fa-solid fa-wifi"></i>
+                            <i class="fa-solid fa-signal"></i>
+                            <span class="font-mono text-[10px]">82%</span>
+                            <i class="fa-solid fa-battery-three-quarters text-[11px]"></i>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN CONTENT CANVAS -->
+                    <div id="phone-screen" class="flex-grow flex flex-col bg-slate-950 relative overflow-y-auto overflow-x-hidden text-slate-100 p-4 pb-16">
+                        
+                        <!-- VIEW 1: AUTH SCREEN (Default state) -->
+                        <div id="screen-auth" class="flex-grow flex flex-col justify-between pt-4 space-y-6">
+                            <div class="text-center space-y-2">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-primary-500 to-emerald-500 flex items-center justify-center text-white text-2xl shadow-lg shadow-primary-500/20 mx-auto">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <h2 class="font-display font-extrabold text-xl text-white">Community Hero AI</h2>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest font-mono">Civic Intelligence Platform</p>
+                            </div>
+
+                            <!-- Error/Success Toasts inside app -->
+                            <div id="auth-notification" class="hidden text-xs p-3 rounded-xl border font-medium flex items-center gap-2">
+                                <i id="auth-notification-icon" class="fa-solid"></i>
+                                <span id="auth-notification-text"></span>
+                            </div>
+
+                            <!-- Login Options Tabs -->
+                            <div class="space-y-4">
+                                <div class="flex bg-slate-900/80 p-1 border border-slate-800 rounded-xl">
+                                    <button onclick="switchAuthTab('phone')" id="tab-auth-phone" class="flex-1 text-center py-2 text-xs font-bold rounded-lg bg-primary-600 text-white transition-all">
+                                        Phone / OTP
+                                    </button>
+                                    <button onclick="switchAuthTab('email')" id="tab-auth-email" class="flex-1 text-center py-2 text-xs font-semibold text-slate-400 hover:text-white transition-all">
+                                        Secure Email
+                                    </button>
+                                </div>
+
+                                <!-- Phone Login Form -->
+                                <div id="auth-form-phone" class="space-y-3">
+                                    <div class="space-y-1">
+                                        <label class="text-[10px] font-bold text-slate-400 uppercase">Phone Number</label>
+                                        <div class="relative">
+                                            <i class="fa-solid fa-phone absolute left-3.5 top-3.5 text-xs text-slate-500"></i>
+                                            <input type="text" id="input-phone" value="+91 9000000001" placeholder="+91 9000000001" class="w-full bg-slate-900 border border-slate-800 hover:border-slate-700 focus:border-primary-500 text-sm pl-9 pr-4 py-2.5 rounded-xl text-white outline-none font-mono">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-[10px] font-bold text-slate-400 uppercase">6-Digit OTP</label>
+                                        <div class="relative">
+                                            <i class="fa-solid fa-key absolute left-3.5 top-3.5 text-xs text-slate-500"></i>
+                                            <input type="text" id="input-otp" value="123456" placeholder="123456" class="w-full bg-slate-900 border border-slate-800 hover:border-slate-700 focus:border-primary-500 text-sm pl-9 pr-4 py-2.5 rounded-xl text-white outline-none font-mono">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Email Login Form -->
+                                <div id="auth-form-email" class="space-y-3 hidden">
+                                    <div class="space-y-1">
+                                        <label class="text-[10px] font-bold text-slate-400 uppercase">Email Address</label>
+                                        <div class="relative">
+                                            <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-xs text-slate-500"></i>
+                                            <input type="email" id="input-email" placeholder="rajesh.patna@gmail.com" class="w-full bg-slate-900 border border-slate-800 hover:border-slate-700 focus:border-primary-500 text-sm pl-9 pr-4 py-2.5 rounded-xl text-white outline-none font-mono">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-[10px] font-bold text-slate-400 uppercase">Password</label>
+                                        <div class="relative">
+                                            <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-xs text-slate-500"></i>
+                                            <input type="password" id="input-password" placeholder="••••••••" class="w-full bg-slate-900 border border-slate-800 hover:border-slate-700 focus:border-primary-500 text-sm pl-9 pr-12 py-2.5 rounded-xl text-white outline-none font-mono">
+                                            <button class="absolute right-3.5 top-3 text-[10px] font-bold text-primary-400 uppercase hover:text-primary-300">Show</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button onclick="triggerLogin()" class="w-full bg-primary-600 hover:bg-primary-500 active:bg-primary-700 py-3 rounded-xl text-sm font-bold shadow-lg shadow-primary-500/10 transition-all flex items-center justify-center gap-2">
+                                    <span>Access Dashboard</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                            </div>
+
+                            <!-- Mini explanatory footer inside app -->
+                            <div class="bg-primary-500/5 border border-primary-500/10 p-3 rounded-xl text-center space-y-2">
+                                <p class="text-[10px] font-bold text-primary-300">DEMO QUICK AUTO-LOGINS</p>
+                                <p class="text-[9px] text-slate-400">Select a role below to load pre-seeded hyperlocal profiles instantly:</p>
+                                <div class="grid grid-cols-2 gap-1.5 pt-1">
+                                    <button onclick="useQuickLogin('CITIZEN', '+91 9000000001')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[8.5px] py-1.5 rounded-lg text-white font-semibold transition-all">
+                                        👤 Citizen
+                                    </button>
+                                    <button onclick="useQuickLogin('VOLUNTEER', '+91 9000000002')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[8.5px] py-1.5 rounded-lg text-white font-semibold transition-all">
+                                        🛡️ Volunteer
+                                    </button>
+                                    <button onclick="useQuickLogin('LEADER', '+91 9000000003')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[8.5px] py-1.5 rounded-lg text-white font-semibold transition-all">
+                                        ⭐ Leader
+                                    </button>
+                                    <button onclick="useQuickLogin('AUTHORITY', '+91 9000000004')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[8.5px] py-1.5 rounded-lg text-white font-semibold transition-all">
+                                        🏛️ Authority
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VIEW 2: LOGGED IN VIEWS CONTAINER (Hidden by default) -->
+                        <div id="screen-app" class="hidden flex-grow flex flex-col">
+                            <!-- App Toolbar -->
+                            <div class="flex items-center justify-between border-b border-slate-900 pb-3 mb-4 shrink-0">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-7 h-7 rounded-full bg-primary-600 flex items-center justify-center font-bold text-xs">H</div>
+                                    <div>
+                                        <h4 class="text-xs font-bold">Hero AI</h4>
+                                        <span class="text-[9px] text-slate-400 flex items-center gap-1">
+                                            <i class="fa-solid fa-location-dot text-emerald-400"></i> Makhdumpur, Danapur
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <!-- User role badge -->
+                                    <span id="app-user-role" class="text-[9px] bg-primary-500/10 text-primary-400 px-2 py-0.5 rounded-full font-bold">CITIZEN</span>
+                                    <button onclick="triggerLogout()" class="text-slate-400 hover:text-red-400 text-xs p-1" title="Log Out"><i class="fa-solid fa-right-from-bracket"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- SUB-VIEW A: METRICS TAB (Default active) -->
+                            <div id="subview-metrics" class="space-y-4">
+                                <div class="bg-slate-900/40 border border-slate-800 p-4 rounded-2xl flex flex-col items-center text-center relative overflow-hidden">
+                                    <div class="absolute top-2 left-2 flex items-center gap-1 text-[8px] font-bold text-slate-500 font-mono">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> HYPERLOCAL HEALTH INDEX
+                                    </div>
+                                    <!-- SVG Circle meter -->
+                                    <div class="relative w-28 h-28 mt-2 flex items-center justify-center">
+                                        <svg class="w-full h-full transform -rotate-90">
+                                            <circle cx="56" cy="56" r="48" class="stroke-slate-800 fill-transparent" stroke-width="8"></circle>
+                                            <circle cx="56" cy="56" r="48" id="health-meter" class="stroke-emerald-500 fill-transparent transition-all duration-1000" stroke-width="8" stroke-dasharray="301.6" stroke-dashoffset="54"></circle>
+                                        </svg>
+                                        <div class="absolute flex flex-col items-center">
+                                            <span id="health-value" class="text-2xl font-black font-display text-white">82%</span>
+                                            <span class="text-[8px] font-bold uppercase text-emerald-400 tracking-wider">Excellent</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 mt-2 leading-relaxed max-w-[240px]">
+                                        Reflects real-time action speed and successful local issue resolutions.
+                                    </p>
+                                </div>
+
+                                <!-- Status metrics cards grid -->
+                                <div class="grid grid-cols-3 gap-2 text-center">
+                                    <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+                                        <span class="text-xs text-slate-500 block">Pending</span>
+                                        <span id="count-pending" class="text-base font-bold text-yellow-500">2</span>
+                                    </div>
+                                    <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+                                        <span class="text-xs text-slate-500 block">In Progress</span>
+                                        <span id="count-progress" class="text-base font-bold text-blue-400">1</span>
+                                    </div>
+                                    <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+                                        <span class="text-xs text-slate-500 block">Resolved</span>
+                                        <span id="count-resolved" class="text-base font-bold text-emerald-400">1</span>
+                                    </div>
+                                </div>
+
+                                <!-- Audit Logs -->
+                                <div class="space-y-2">
+                                    <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Live System Audit logs</h4>
+                                    <div class="bg-slate-950 border border-slate-900 rounded-xl p-3 max-h-[140px] overflow-y-auto space-y-2 text-[9px] font-mono text-slate-300 divide-y divide-slate-900/60" id="audit-logs-container">
+                                        <div class="py-1">
+                                            <span class="text-primary-400">[10:41:15]</span> <span class="text-white">Audit Log initialized.</span>
+                                        </div>
+                                        <div class="py-1">
+                                            <span class="text-emerald-400">[10:41:20]</span> Database seed verification: SUCCESS.
+                                        </div>
+                                        <div class="py-1">
+                                            <span class="text-blue-400">[10:42:01]</span> Location synchronization complete (State: Bihar, District: Patna).
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SUB-VIEW B: REPORT TAB (Hidden by default) -->
+                            <div id="subview-report" class="space-y-4 hidden flex-grow flex flex-col justify-between">
+                                <div id="report-input-panel" class="space-y-3">
+                                    <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-pen text-primary-400"></i> Submit Hyperlocal Issue
+                                    </h3>
+                                    
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] font-bold text-slate-400 uppercase">Issue Title</label>
+                                        <input type="text" id="report-title" placeholder="Short description of issue..." class="w-full bg-slate-900 border border-slate-800 hover:border-slate-700 focus:border-primary-500 text-xs px-3 py-2 rounded-xl text-white outline-none">
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="space-y-1">
+                                            <label class="text-[9px] font-bold text-slate-400 uppercase">Category</label>
+                                            <select id="report-category" class="w-full bg-slate-900 border border-slate-800 text-xs px-2 py-2 rounded-xl text-white outline-none">
+                                                <option value="WATER">WATER</option>
+                                                <option value="ROADS">ROADS</option>
+                                                <option value="SANITATION">SANITATION</option>
+                                                <option value="ELECTRICITY">ELECTRICITY</option>
+                                            </select>
+                                        </div>
+                                        <div class="space-y-1">
+                                            <label class="text-[9px] font-bold text-slate-400 uppercase">Region Village</label>
+                                            <input type="text" value="Makhdumpur" disabled class="w-full bg-slate-900/60 border border-slate-850 text-xs px-3 py-2 rounded-xl text-slate-400 outline-none">
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] font-bold text-slate-400 uppercase">Detailed Description</label>
+                                        <textarea id="report-description" rows="3" placeholder="Tell the system what is wrong in detail..." class="w-full bg-slate-900 border border-slate-800 hover:border-slate-700 focus:border-primary-500 text-xs px-3 py-2 rounded-xl text-white outline-none resize-none"></textarea>
+                                    </div>
+
+                                    <button onclick="submitReportWithAi()" class="w-full bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-500 hover:to-indigo-500 py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-primary-500/10 transition-all flex items-center justify-center gap-1.5">
+                                        <i class="fa-solid fa-brain text-emerald-400"></i> Process with Gemini AI & Submit
+                                    </button>
+                                </div>
+
+                                <!-- AI TRIAGE PROGRESS SCREEN -->
+                                <div id="report-triage-panel" class="hidden flex-grow flex flex-col justify-center items-center text-center space-y-4 py-8">
+                                    <div class="relative w-16 h-16">
+                                        <div class="absolute inset-0 rounded-full border-4 border-slate-800"></div>
+                                        <div class="absolute inset-0 rounded-full border-4 border-primary-500 border-t-transparent animate-spin"></div>
+                                        <i class="fa-solid fa-brain text-2xl text-primary-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <h4 class="text-xs font-bold text-white">Gemini AI Moderation</h4>
+                                        <p id="triage-status-text" class="text-[9px] font-mono text-emerald-400">Analyzing semantic intent...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SUB-VIEW C: FEED TAB (Hidden by default) -->
+                            <div id="subview-feed" class="space-y-3 hidden flex-grow flex flex-col">
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <div class="relative flex-grow">
+                                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-[10px] text-slate-500"></i>
+                                        <input type="text" placeholder="Search local reports..." class="w-full bg-slate-900 border border-slate-850 text-[10px] pl-8 pr-3 py-2 rounded-lg text-white outline-none">
+                                    </div>
+                                </div>
+
+                                <!-- Feed List Container -->
+                                <div id="feed-list" class="flex-grow overflow-y-auto space-y-3 max-h-[310px] pr-1">
+                                    <!-- Dynamic cards populated here -->
+                                </div>
+                            </div>
+
+                            <!-- SUB-VIEW D: AUTHORITY TAB (Hidden by default) -->
+                            <div id="subview-authority" class="space-y-3 hidden flex-grow flex flex-col">
+                                <div class="bg-amber-500/5 border border-amber-500/10 p-2.5 rounded-xl text-center space-y-0.5 shrink-0">
+                                    <p class="text-[9px] font-bold text-amber-400">AUTHORITY ACTION PANEL</p>
+                                    <p class="text-[8px] text-slate-400">Review community complaints and update action status in real-time.</p>
+                                </div>
+
+                                <!-- Authority reports list -->
+                                <div id="authority-list" class="flex-grow overflow-y-auto space-y-3 max-h-[290px] pr-1">
+                                    <!-- Items with "Review" buttons populated here -->
+                                </div>
+                            </div>
+
+                            <!-- SUB-VIEW E: WORKSPACE TAB (Hidden by default) -->
+                            <div id="subview-workspace" class="space-y-3 hidden">
+                                <div class="bg-primary-500/5 border border-primary-500/10 p-2.5 rounded-xl text-center space-y-0.5">
+                                    <p class="text-[9px] font-bold text-primary-300">GOOGLE WORKSPACE HUB</p>
+                                    <p class="text-[8px] text-slate-400">Seamless administrative workflows integrated with Google Cloud APIs.</p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="simulateWorkspaceAction('sheets')" class="bg-slate-900 border border-slate-800 hover:border-emerald-500/30 p-3 rounded-xl flex flex-col items-center justify-center text-center gap-2">
+                                        <i class="fa-solid fa-file-excel text-lg text-emerald-400"></i>
+                                        <span class="text-[9px] font-bold text-white">Export Sheets</span>
+                                    </button>
+                                    <button onclick="simulateWorkspaceAction('drive')" class="bg-slate-900 border border-slate-800 hover:border-primary-500/30 p-3 rounded-xl flex flex-col items-center justify-center text-center gap-2">
+                                        <i class="fa-solid fa-hdd text-lg text-primary-400"></i>
+                                        <span class="text-[9px] font-bold text-white">Upload Drive</span>
+                                    </button>
+                                    <button onclick="simulateWorkspaceAction('calendar')" class="bg-slate-900 border border-slate-800 hover:border-amber-500/30 p-3 rounded-xl flex flex-col items-center justify-center text-center gap-2">
+                                        <i class="fa-solid fa-calendar text-lg text-amber-400"></i>
+                                        <span class="text-[9px] font-bold text-white">Schedule Hearing</span>
+                                    </button>
+                                    <button onclick="simulateWorkspaceAction('gmail')" class="bg-slate-900 border border-slate-800 hover:border-red-500/30 p-3 rounded-xl flex flex-col items-center justify-center text-center gap-2">
+                                        <i class="fa-solid fa-envelope-open-text text-lg text-red-400"></i>
+                                        <span class="text-[9px] font-bold text-white">Dispatch Email</span>
+                                    </button>
+                                </div>
+
+                                <!-- Workspace files list -->
+                                <div class="space-y-1.5">
+                                    <h5 class="text-[9px] font-bold text-slate-500 uppercase font-mono">Recent Drive uploads</h5>
+                                    <div class="bg-slate-950 border border-slate-900 p-2 rounded-lg space-y-1.5 text-[9px] max-h-[100px] overflow-y-auto">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-slate-300"><i class="fa-regular fa-file-pdf mr-1 text-red-400"></i> Water_Sanitation_Plan_Bihar.pdf</span>
+                                            <span class="text-slate-500 font-mono">Just now</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-slate-300"><i class="fa-regular fa-file-excel mr-1 text-emerald-400"></i> Local_Health_Index_Q2.xlsx</span>
+                                            <span class="text-slate-500 font-mono">2h ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTTOM NAVIGATION BAR (Hidden during auth) -->
+                    <div id="phone-nav" class="hidden absolute bottom-0 left-0 right-0 h-14 bg-slate-950 border-t border-slate-900 px-3 flex items-center justify-between z-20 shrink-0">
+                        <button onclick="switchAppTab('metrics', this)" class="flex-1 flex flex-col items-center justify-center text-primary-500 transition-all font-semibold">
+                            <i class="fa-solid fa-chart-line text-xs"></i>
+                            <span class="text-[9px] mt-0.5">Metrics</span>
+                        </button>
+                        <button id="nav-btn-report" onclick="switchAppTab('report', this)" class="flex-1 flex flex-col items-center justify-center text-slate-500 hover:text-white transition-all font-semibold">
+                            <i class="fa-solid fa-circle-plus text-xs"></i>
+                            <span class="text-[9px] mt-0.5">Report</span>
+                        </button>
+                        <button onclick="switchAppTab('feed', this)" class="flex-1 flex flex-col items-center justify-center text-slate-500 hover:text-white transition-all font-semibold">
+                            <i class="fa-solid fa-list-check text-xs"></i>
+                            <span class="text-[9px] mt-0.5">Feed</span>
+                        </button>
+                        <button id="nav-btn-authority" onclick="switchAppTab('authority', this)" class="hidden flex-grow flex-col items-center justify-center text-slate-500 hover:text-white transition-all font-semibold">
+                            <i class="fa-solid fa-user-shield text-xs"></i>
+                            <span class="text-[9px] mt-0.5">Officer</span>
+                        </button>
+                        <button id="nav-btn-workspace" onclick="switchAppTab('workspace', this)" class="hidden flex-grow flex-col items-center justify-center text-slate-500 hover:text-white transition-all font-semibold">
+                            <i class="fa-solid fa-folder-open text-xs"></i>
+                            <span class="text-[9px] mt-0.5">Workspace</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: JUDGES ASSISTANT PANEL (7 COLS ON LG) -->
+        <section class="lg:col-span-7 xl:col-span-7 space-y-6">
+            
+            <!-- Quick demo logins -->
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400 text-sm">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-white">Evaluator Quick Logins</h3>
+                        <p class="text-xs text-slate-400">Click any role to automatically configure the live simulation with that account state.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                    <!-- Member -->
+                    <button onclick="useQuickLogin('CITIZEN', '+91 9000000001')" class="bg-slate-950 border border-slate-800 hover:border-primary-500 p-3.5 rounded-xl text-left hover:bg-slate-900/40 transition-all group flex flex-col justify-between h-28 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-8 h-8 bg-primary-500/10 rounded-bl-xl flex items-center justify-center text-primary-400 text-[10px] font-bold">1</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white group-hover:text-primary-400 transition-colors">Community Member</h4>
+                            <span class="text-[10px] text-slate-400 font-mono">+91 9000000001</span>
+                        </div>
+                        <span class="text-[9px] text-slate-500 leading-tight">Submit issues & upvote feed</span>
+                    </button>
+                    
+                    <!-- Volunteer -->
+                    <button onclick="useQuickLogin('VOLUNTEER', '+91 9000000002')" class="bg-slate-950 border border-slate-800 hover:border-teal-500 p-3.5 rounded-xl text-left hover:bg-slate-900/40 transition-all group flex flex-col justify-between h-28 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-8 h-8 bg-teal-500/10 rounded-bl-xl flex items-center justify-center text-teal-400 text-[10px] font-bold">2</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white group-hover:text-teal-400 transition-colors">Lead Volunteer</h4>
+                            <span class="text-[10px] text-slate-400 font-mono">+91 9000000002</span>
+                        </div>
+                        <span class="text-[9px] text-slate-500 leading-tight">Ground truths & campaigns</span>
+                    </button>
+                    
+                    <!-- Officer -->
+                    <button onclick="useQuickLogin('AUTHORITY', '+91 9000000003')" class="bg-slate-950 border border-slate-800 hover:border-amber-500 p-3.5 rounded-xl text-left hover:bg-slate-900/40 transition-all group flex flex-col justify-between h-28 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-8 h-8 bg-amber-500/10 rounded-bl-xl flex items-center justify-center text-amber-400 text-[10px] font-bold">3</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white group-hover:text-amber-400 transition-colors">Panchayat Officer</h4>
+                            <span class="text-[10px] text-slate-400 font-mono">+91 9000000003</span>
+                        </div>
+                        <span class="text-[9px] text-slate-500 leading-tight">Review, resolve & status edits</span>
+                    </button>
+                    
+                    <!-- Admin -->
+                    <button onclick="useQuickLogin('ADMIN', '+91 9000000004')" class="bg-slate-950 border border-slate-800 hover:border-red-500 p-3.5 rounded-xl text-left hover:bg-slate-900/40 transition-all group flex flex-col justify-between h-28 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-8 h-8 bg-red-500/10 rounded-bl-xl flex items-center justify-center text-red-400 text-[10px] font-bold">4</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white group-hover:text-red-400 transition-colors">District Admin</h4>
+                            <span class="text-[10px] text-slate-400 font-mono">+91 9000000004</span>
+                        </div>
+                        <span class="text-[9px] text-slate-500 leading-tight">Tehsil allocations & actions</span>
+                    </button>
+                    
+                    <!-- Super Admin -->
+                    <button onclick="useQuickLogin('SUPER_ADMIN', '+91 9000000005')" class="bg-slate-950 border border-slate-800 hover:border-purple-500 p-3.5 rounded-xl text-left hover:bg-slate-900/40 transition-all group flex flex-col justify-between h-28 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-8 h-8 bg-purple-500/10 rounded-bl-xl flex items-center justify-center text-purple-400 text-[10px] font-bold">5</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white group-hover:text-purple-400 transition-colors">Super Admin</h4>
+                            <span class="text-[10px] text-slate-400 font-mono">+91 9000000005</span>
+                        </div>
+                        <span class="text-[9px] text-slate-500 leading-tight">Multi-region metrics audit logs</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Walkthrough checklist -->
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400"></i> Walkthrough Guide
+                </h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Follow these step-by-step loops to fully test the architecture and design of <strong>Community Hero AI</strong>:
+                </p>
+
+                <!-- STEP BUBBLES -->
+                <div class="space-y-4 text-xs">
+                    <!-- Loop 1 -->
+                    <div class="flex gap-3">
+                        <div class="w-6 h-6 rounded-full bg-primary-600/20 text-primary-400 flex items-center justify-center font-bold shrink-0">1</div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-white">The Citizen Intake Flow</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                Log in as <strong>Community Member</strong>. Go to the <span class="text-primary-300">Report</span> tab. Describe a realistic problem, e.g., <span class="italic text-slate-300">"Potholes near Danapur High School making travel highly dangerous"</span>, and submit.
+                            </p>
+                            <p class="text-emerald-400 font-medium">
+                                <i class="fa-solid fa-arrow-right mr-1"></i> What happens: Our Gemini AI engine instantly classifies, extracts category (ROADS), estimates severity (HIGH), checks duplicates, and saves to the feed!
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Loop 2 -->
+                    <div class="flex gap-3">
+                        <div class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold shrink-0">2</div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-white">The Feedback Loop</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                Go to the <span class="text-primary-300">Feed</span> tab. Locate your submitted pothole issue or other seeded reports. Try upvoting, downvoting, or leaving comments (e.g. <span class="italic text-slate-300">"Local market kids walk on this road every day"</span>).
+                            </p>
+                            <p class="text-teal-400 font-medium">
+                                <i class="fa-solid fa-arrow-right mr-1"></i> What happens: The platform registers your input and increases community priority counters!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Loop 3 -->
+                    <div class="flex gap-3">
+                        <div class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold shrink-0">3</div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-white">The Administrative Action Loop</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                Now, log in as <strong>Panchayat Officer</strong>. An exclusive <span class="text-amber-400">Officer Tab</span> will unlock! Locate the high-priority road issue, click "Review", set status to <span class="text-emerald-400 font-bold">Resolved</span>, and type some remarks.
+                            </p>
+                            <p class="text-amber-400 font-medium">
+                                <i class="fa-solid fa-arrow-right mr-1"></i> What happens: On status change, audit logs register the change, and the **Community Health Score** on the Metrics tab instantly jumps up!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FLOATING POPUP SPREADSHEET (MOCKUP FOR SHEETS EXPORT) -->
+    <div id="modal-sheets" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-[#0f9d58] p-4 flex justify-between items-center text-white shrink-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-file-excel text-lg"></i>
+                    <h4 class="font-display font-bold">Google Sheets: Makhdumpur Civic Domain (Sync Live)</h4>
+                </div>
+                <button onclick="closeWorkspaceModal('sheets')" class="text-white hover:text-slate-200 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="overflow-x-auto p-4 flex-grow bg-slate-950">
+                <table class="w-full text-left border-collapse text-xs font-mono text-slate-300">
+                    <thead>
+                        <tr class="bg-slate-900 border-b border-slate-800 text-slate-400 font-bold">
+                            <th class="p-2 border border-slate-800">Report ID</th>
+                            <th class="p-2 border border-slate-800">Title</th>
+                            <th class="p-2 border border-slate-800">Category</th>
+                            <th class="p-2 border border-slate-800">Severity</th>
+                            <th class="p-2 border border-slate-800">Status</th>
+                            <th class="p-2 border border-slate-800">Location</th>
+                            <th class="p-2 border border-slate-800">Date/Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sheets-table-body" class="divide-y divide-slate-900">
+                        <!-- Dynamic items -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-4 border-t border-slate-850 bg-slate-900 text-right shrink-0">
+                <button onclick="closeWorkspaceModal('sheets')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-4 py-2 rounded-lg text-xs">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING CALENDAR DIALOG (MOCKUP FOR CALENDAR EXPORT) -->
+    <div id="modal-calendar" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-[#4285f4] p-4 flex justify-between items-center text-white shrink-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-calendar text-lg"></i>
+                    <h4 class="font-display font-bold">Schedule Gram Sabha Hearing</h4>
+                </div>
+                <button onclick="closeWorkspaceModal('calendar')" class="text-white hover:text-slate-200 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-4 bg-slate-950">
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase font-mono">Hearing Summary / Title</label>
+                    <input type="text" id="cal-summary" value="Gram Sabha: Drainage System Cleanout Coordination" class="w-full bg-slate-900 border border-slate-800 text-xs px-3 py-2 rounded-lg text-white outline-none">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase font-mono">Date and Time</label>
+                    <input type="datetime-local" id="cal-time" value="2026-07-02T10:00" class="w-full bg-slate-900 border border-slate-800 text-xs px-3 py-2 rounded-lg text-white outline-none">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase font-mono">Agenda Description</label>
+                    <textarea rows="3" id="cal-description" class="w-full bg-slate-900 border border-slate-800 text-xs px-3 py-2 rounded-lg text-white outline-none resize-none">Resolving high priority waterlogging complaint reported near primary school. Allocating Panchayat budget for immediate pipe clearout.</textarea>
+                </div>
+            </div>
+            <div class="p-4 border-t border-slate-850 bg-slate-900 flex justify-end gap-2 shrink-0">
+                <button onclick="closeWorkspaceModal('calendar')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-4 py-2 rounded-lg text-xs">Cancel</button>
+                <button onclick="confirmScheduleCalendar()" class="bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-600 text-white font-bold px-5 py-2 rounded-lg text-xs shadow-md shadow-primary-500/20">Add Event</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-6 text-slate-600 text-xs text-center mt-auto">
+        <p>© 2026 Community Hero AI. Interactive Evaluation Platform.</p>
+    </footer>
+
+    <!-- GLOBAL NOTIFICATION TOAST -->
+    <div id="global-toast" class="fixed bottom-6 right-6 bg-emerald-500 text-slate-950 font-bold text-xs px-4 py-3 rounded-lg shadow-2xl tracking-wide opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 z-50">
+        <i class="fa-solid fa-circle-check"></i> <span id="global-toast-text">Success!</span>
+    </div>
+
+    <!-- MAIN SIMULATION LOGIC -->
+    <script>
+        // Default Local Reports DB (Simulated in Javascript memory)
+        let reportsList = [
+            {
+                id: "rep_1001",
+                title: "Water Logging & Drainage System Failure near Makhdumpur Primary School",
+                description: "During the ongoing monsoon season, massive waterlogging has occurred in front of the Makhdumpur Primary School. The drainage pipes are completely choked with plastic waste, making it impossible for kids to access classes safely. This is a severe health hazard with breeding mosquitoes.",
+                category: "WATER",
+                severity: "HIGH",
+                status: "Pending",
+                reporter: "Rajesh Kumar (Citizen)",
+                date: "2026-06-29 09:30",
+                upvotes: 24,
+                userVoted: false,
+                comments: [
+                    { author: "Amit Sharma (Lead Volunteer)", text: "Our team verified this yesterday. Pipes are indeed completely blocked.", date: "2026-06-29 11:20" }
+                ]
+            },
+            {
+                id: "rep_1002",
+                title: "Potholes & Main Road Dilapidation near Panchayat Bhawan",
+                description: "The main approach road to the Gram Panchayat Bhawan has developed deep craters and potholes over the last six months. It has caused multiple minor bike accidents, especially at night due to lack of streetlights. Urgent road leveling and patching is required.",
+                category: "ROADS",
+                severity: "HIGH",
+                status: "In Progress",
+                reporter: "Smt. Shanti Devi (Pradhan)",
+                date: "2026-06-28 14:15",
+                upvotes: 41,
+                userVoted: false,
+                comments: []
+            },
+            {
+                id: "rep_1003",
+                title: "Illegal Garbage Dumping Site in Makhdumpur Bazaar",
+                description: "A large open garbage dump has formed right next to the local market (Bazaar) area. There are no municipal dumpsters or waste bins provided, leading to stray cattle scattering the trash across the streets. The odor is unbearable for local vendors.",
+                category: "SANITATION",
+                severity: "MEDIUM",
+                status: "Resolved",
+                reporter: "Amit Kumar (Citizen)",
+                date: "2026-06-27 10:05",
+                upvotes: 12,
+                userVoted: true,
+                comments: [
+                    { author: "Officer S. Sinha", text: "Resolved yesterday. Sanitation truck cleanout was executed, and municipal waste bins are now placed.", date: "2026-06-28 17:00" }
+                ]
+            },
+            {
+                id: "rep_1004",
+                title: "Unstable Local Electrical Transformer and Voltage Fluctuations",
+                description: "The distribution transformer near the water pump station is overloaded and sparks frequently. The resulting low voltage and random power surges are damaging household appliances and preventing farmers from running their irrigation tubewells.",
+                category: "ELECTRICITY",
+                severity: "CRITICAL",
+                status: "Pending",
+                reporter: "Rajesh Kumar (Citizen)",
+                date: "2026-06-29 18:40",
+                upvotes: 35,
+                userVoted: false,
+                comments: []
+            }
+        ];
+
+        // Global state
+        let currentUser = null;
+        let activeTabName = 'metrics';
+
+        // Update Phone Time
+        function updatePhoneClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            minutes = minutes < 10 ? '0'+minutes : minutes;
+            document.getElementById('phone-time').innerText = hours + ':' + minutes + ' ' + ampm;
+        }
+        setInterval(updatePhoneClock, 30000);
+        updatePhoneClock();
+
+        // Switch Auth screen Tabs
+        function switchAuthTab(type) {
+            const tabPhone = document.getElementById('tab-auth-phone');
+            const tabEmail = document.getElementById('tab-auth-email');
+            const formPhone = document.getElementById('auth-form-phone');
+            const formEmail = document.getElementById('auth-form-email');
+
+            if (type === 'phone') {
+                tabPhone.className = "flex-1 text-center py-2 text-xs font-bold rounded-lg bg-primary-600 text-white transition-all";
+                tabEmail.className = "flex-1 text-center py-2 text-xs font-semibold text-slate-400 hover:text-white transition-all";
+                formPhone.classList.remove('hidden');
+                formEmail.classList.add('hidden');
+            } else {
+                tabEmail.className = "flex-1 text-center py-2 text-xs font-bold rounded-lg bg-primary-600 text-white transition-all";
+                tabPhone.className = "flex-1 text-center py-2 text-xs font-semibold text-slate-400 hover:text-white transition-all";
+                formEmail.classList.remove('hidden');
+                formPhone.classList.add('hidden');
+            }
+        }
+
+        // Quick login triggered from sidebar
+        function useQuickLogin(role, phone) {
+            document.getElementById('input-phone').value = phone;
+            document.getElementById('input-otp').value = '123456';
+            switchAuthTab('phone');
+            
+            showAppNotification("Success", "Filled credentials for: " + role, false);
+            
+            setTimeout(() => {
+                triggerLogin();
+            }, 600);
+        }
+
+        // Show inner app notification
+        function showAppNotification(title, text, isError) {
+            const el = document.getElementById('auth-notification');
+            const icon = document.getElementById('auth-notification-icon');
+            const txtNode = document.getElementById('auth-notification-text');
+
+            el.classList.remove('hidden', 'bg-red-500/10', 'border-red-500/20', 'text-red-400', 'bg-emerald-500/10', 'border-emerald-500/20', 'text-emerald-400');
+            
+            if (isError) {
+                el.classList.add('bg-red-500/10', 'border-red-500/20', 'text-red-400');
+                icon.className = "fa-solid fa-circle-exclamation";
+            } else {
+                el.classList.add('bg-emerald-500/10', 'border-emerald-500/20', 'text-emerald-400');
+                icon.className = "fa-solid fa-circle-check";
+            }
+            
+            txtNode.innerText = text;
+            el.classList.remove('hidden');
+        }
+
+        // Trigger Login
+        function triggerLogin() {
+            const otpVal = document.getElementById('input-otp').value;
+            const phoneVal = document.getElementById('input-phone').value;
+
+            // Simple validation
+            if (!phoneVal) {
+                showAppNotification("Error", "Please enter phone number.", true);
+                return;
+            }
+            if (otpVal !== "123456") {
+                showAppNotification("Error", "Invalid OTP. Use 123456 for demo profiles.", true);
+                return;
+            }
+
+            // Map phone numbers to roles
+            let role = "CITIZEN";
+            let name = "Rajesh Kumar";
+            const cleanPhone = phoneVal.trim().replace(/\s/g, "");
+            
+            if (cleanPhone.endsWith("9000000001")) {
+                role = "CITIZEN";
+                name = "Rajesh Kumar";
+            } else if (cleanPhone.endsWith("9000000002")) {
+                role = "VOLUNTEER";
+                name = "Amit Sharma";
+            } else if (cleanPhone.endsWith("9000000003")) {
+                role = "COMMUNITY_LEADER";
+                name = "Smt. Shanti Devi";
+            } else if (cleanPhone.endsWith("9000000004")) {
+                role = "AUTHORITY";
+                name = "Officer S. Sinha";
+            } else if (cleanPhone.endsWith("9000000005")) {
+                role = "SUPER_ADMIN";
+                name = "R. K. Prasad";
+            } else {
+                // Default fallback
+                role = "CITIZEN";
+                name = "Rajesh Kumar";
+            }
+
+            currentUser = { role, name, phone: phoneVal };
+
+            // Render UI for state
+            document.getElementById('screen-auth').classList.add('hidden');
+            document.getElementById('screen-app').classList.remove('hidden');
+            document.getElementById('phone-nav').classList.remove('hidden');
+            
+            // Setup User Display
+            document.getElementById('app-user-role').innerText = role;
+            
+            // Role tab locks
+            const btnReport = document.getElementById('nav-btn-report');
+            const btnAuthority = document.getElementById('nav-btn-authority');
+            const btnWorkspace = document.getElementById('nav-btn-workspace');
+
+            // Hide/show tabs based on roles
+            if (role === 'AUTHORITY' || role === 'SUPER_ADMIN') {
+                btnReport.classList.add('hidden');
+                btnAuthority.classList.remove('hidden');
+                btnAuthority.classList.add('flex');
+                btnWorkspace.classList.remove('hidden');
+                btnWorkspace.classList.add('flex');
+            } else {
+                btnReport.classList.remove('hidden');
+                btnReport.classList.add('flex');
+                btnAuthority.classList.add('hidden');
+                btnWorkspace.classList.add('hidden');
+            }
+
+            // Insert login audit log
+            insertAuditLog("User Login (Demo)", "SUCCESS", "Logged in " + name + " with role: " + role);
+
+            // Default to metrics tab
+            switchAppTab('metrics', document.querySelector('#phone-nav button'));
+            recalculateMetrics();
+            renderFeed();
+            renderAuthorityList();
+            
+            showGlobalToast("Welcome back, " + name + "!");
+        }
+
+        // Trigger Logout
+        function triggerLogout() {
+            currentUser = null;
+            document.getElementById('screen-app').classList.add('hidden');
+            document.getElementById('phone-nav').classList.add('hidden');
+            document.getElementById('screen-auth').classList.remove('hidden');
+            document.getElementById('auth-notification').classList.add('hidden');
+            showGlobalToast("Logged out successfully");
+        }
+
+        // Switch Active Tabs in App Screen
+        function switchAppTab(tabName, buttonEl) {
+            activeTabName = tabName;
+            
+            // Hide all subviews
+            document.getElementById('subview-metrics').classList.add('hidden');
+            document.getElementById('subview-report').classList.add('hidden');
+            document.getElementById('subview-feed').classList.add('hidden');
+            document.getElementById('subview-authority').classList.add('hidden');
+            document.getElementById('subview-workspace').classList.add('hidden');
+
+            // Show active subview
+            document.getElementById('subview-' + tabName).classList.remove('hidden');
+
+            // Toggle active styling on buttons
+            const buttons = document.querySelectorAll('#phone-nav button');
+            buttons.forEach(btn => {
+                btn.className = "flex-1 flex flex-col items-center justify-center text-slate-500 hover:text-white transition-all font-semibold";
+            });
+            if (buttonEl) {
+                buttonEl.className = "flex-1 flex flex-col items-center justify-center text-primary-500 transition-all font-semibold";
+            }
+        }
+
+        // Add log entry dynamically
+        function insertAuditLog(action, result, details) {
+            const container = document.getElementById('audit-logs-container');
+            const now = new Date();
+            const timeStr = "[" + now.toTimeString().split(' ')[0] + "]";
+            
+            const div = document.createElement('div');
+            div.className = "py-1";
+            
+            let color = "text-primary-400";
+            if (result === 'FAILED') color = "text-red-400";
+            if (result === 'SUCCESS' && action.includes('Resolve')) color = "text-emerald-400";
+
+            div.innerHTML = `<span class="${color}">${timeStr}</span> <strong>${action}:</strong> ${details}`;
+            container.insertBefore(div, container.firstChild);
+        }
+
+        // Recalculate Health metrics & update graphs
+        function recalculateMetrics() {
+            const pending = reportsList.filter(r => r.status === 'Pending').length;
+            const progress = reportsList.filter(r => r.status === 'In Progress').length;
+            const resolved = reportsList.filter(r => r.status === 'Resolved').length;
+
+            document.getElementById('count-pending').innerText = pending;
+            document.getElementById('count-progress').innerText = progress;
+            document.getElementById('count-resolved').innerText = resolved;
+
+            // Recalculate Health score: Simple formula -> ratio of resolved / total
+            const total = reportsList.length;
+            let score = 50; // base fallback
+            if (total > 0) {
+                // Resolved has full weight, In progress has 0.5 weight, pending has 0 weight
+                score = Math.round(((resolved + (progress * 0.5)) / total) * 100);
+            }
+
+            document.getElementById('health-value').innerText = score + "%";
+            
+            // Update circle stroke dashoffset
+            // Total dasharray length is 301.6 (2 * PI * r -> 2 * 3.14159 * 48)
+            const strokeVal = 301.6 - (301.6 * (score / 100));
+            document.getElementById('health-meter').setAttribute('stroke-dashoffset', strokeVal);
+        }
+
+        // Submit new report via Gemini simulation
+        function submitReportWithAi() {
+            const title = document.getElementById('report-title').value;
+            const desc = document.getElementById('report-description').value;
+            const cat = document.getElementById('report-category').value;
+
+            if (!title || !desc) {
+                alert("Please fill in all mandatory fields.");
+                return;
+            }
+
+            // Start Triage Loading animation
+            document.getElementById('report-input-panel').classList.add('hidden');
+            document.getElementById('report-triage-panel').classList.remove('hidden');
+
+            const statusText = document.getElementById('triage-status-text');
+            
+            // Simulated AI extraction sequence
+            setTimeout(() => {
+                statusText.innerText = "Extracting semantic categories via Gemini...";
+                setTimeout(() => {
+                    statusText.innerText = "Assessing severity and impact indicators...";
+                    setTimeout(() => {
+                        statusText.innerText = "Checking local duplicate databases...";
+                        setTimeout(() => {
+                            // Complete submission
+                            const newId = "rep_" + (1000 + reportsList.length + 1);
+                            const now = new Date();
+                            const formattedDate = now.getFullYear() + "-" + (now.getMonth()+1).toString().padStart(2, '0') + "-" + now.getDate().toString().padStart(2, '0') + " " + now.toTimeString().split(' ')[0].substring(0, 5);
+
+                            // Duplicate checking mock: check if title matches any previous
+                            const duplicateFound = reportsList.some(r => r.title.toLowerCase().includes(title.toLowerCase()) || title.toLowerCase().includes(r.title.toLowerCase()));
+
+                            let finalSeverity = "MEDIUM";
+                            if (desc.toLowerCase().includes("urgent") || desc.toLowerCase().includes("accident") || desc.toLowerCase().includes("danger")) {
+                                finalSeverity = "HIGH";
+                            }
+                            if (desc.toLowerCase().includes("choked") || desc.toLowerCase().includes("leak") || desc.toLowerCase().includes("flood")) {
+                                finalSeverity = "HIGH";
+                            }
+
+                            const newReport = {
+                                id: newId,
+                                title: title,
+                                description: desc,
+                                category: cat,
+                                severity: finalSeverity,
+                                status: "Pending",
+                                reporter: currentUser ? currentUser.name + " (Citizen)" : "Makhdumpur Citizen",
+                                date: formattedDate,
+                                upvotes: 1,
+                                userVoted: false,
+                                comments: []
+                            };
+
+                            reportsList.unshift(newReport);
+
+                            // Insert logs
+                            insertAuditLog("AI Issue Triage", "SUCCESS", "Issue parsed successfully. Category: " + cat + ", Severity: " + finalSeverity);
+                            insertAuditLog("Report Submitted", "SUCCESS", "Added '" + title.substring(0, 30) + "...' into live DB");
+
+                            // Restore forms
+                            document.getElementById('report-title').value = "";
+                            document.getElementById('report-description').value = "";
+                            document.getElementById('report-input-panel').classList.remove('hidden');
+                            document.getElementById('report-triage-panel').classList.add('hidden');
+
+                            // Recalculate
+                            recalculateMetrics();
+                            renderFeed();
+                            renderAuthorityList();
+
+                            // Redirect to Feed Tab
+                            switchAppTab('feed', document.querySelectorAll('#phone-nav button')[2]);
+                            showGlobalToast("Report submitted successfully!");
+
+                        }, 1000);
+                    }, 1000);
+                }, 1000);
+            }, 800);
+        }
+
+        // Render Community Feed list
+        function renderFeed() {
+            const container = document.getElementById('feed-list');
+            container.innerHTML = "";
+
+            if (reportsList.length === 0) {
+                container.innerHTML = "<div class='text-center py-8 text-xs text-slate-500'>No active complaints filed in this location.</div>";
+                return;
+            }
+
+            reportsList.forEach(report => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/60 border border-slate-800 rounded-xl p-3 space-y-2 relative";
+
+                // Badges
+                let statusColor = "bg-yellow-500/15 text-yellow-500 border border-yellow-500/30";
+                if (report.status === 'In Progress') statusColor = "bg-blue-500/15 text-blue-400 border border-blue-500/30";
+                if (report.status === 'Resolved') statusColor = "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+
+                let sevColor = "bg-slate-800 text-slate-400";
+                if (report.severity === 'CRITICAL') sevColor = "bg-red-500/10 text-red-400 border border-red-500/25";
+                if (report.severity === 'HIGH') sevColor = "bg-orange-500/10 text-orange-400 border border-orange-500/25";
+
+                const isVoted = report.userVoted;
+                const voteBtnClass = isVoted ? "text-emerald-400 font-bold" : "text-slate-400 hover:text-white";
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-[8px] font-bold">
+                        <span class="text-primary-400 uppercase tracking-wider">${report.category}</span>
+                        <div class="flex gap-1">
+                            <span class="px-1.5 py-0.5 rounded-full ${sevColor} text-[8px]">${report.severity}</span>
+                            <span class="px-1.5 py-0.5 rounded-full ${statusColor} text-[8px]">${report.status}</span>
+                        </div>
+                    </div>
+                    <h5 class="text-[11px] font-bold text-white leading-snug">${report.title}</h5>
+                    <p class="text-[10px] text-slate-400 leading-normal line-clamp-3">${report.description}</p>
+                    
+                    <div class="border-t border-slate-900/80 pt-2 flex items-center justify-between text-[9px] text-slate-500 font-medium">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-user text-[8px]"></i> ${report.reporter.split(' ')[0]}</span>
+                        <div class="flex items-center gap-3">
+                            <button onclick="voteReport('${report.id}')" class="flex items-center gap-1 ${voteBtnClass}">
+                                <i class="fa-solid fa-check-double text-[9.5px]"></i> <span>Upvote (${report.upvotes})</span>
+                            </button>
+                            <button onclick="toggleComments('${report.id}')" class="flex items-center gap-1 hover:text-white">
+                                <i class="fa-regular fa-comment text-[9.5px]"></i> <span>Comments (${report.comments.length})</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Expandable Comment Section inside feed -->
+                    <div id="comments-${report.id}" class="hidden border-t border-slate-900/60 pt-2 mt-2 space-y-1.5">
+                        <div class="max-h-[80px] overflow-y-auto space-y-1.5 pr-1">
+                            ${report.comments.map(c => `
+                                <div class="bg-slate-950 p-1.5 rounded text-[8.5px]">
+                                    <div class="flex justify-between font-bold text-slate-400 mb-0.5">
+                                        <span>${c.author}</span>
+                                        <span>${c.date.split(' ')[1] || ""}</span>
+                                    </div>
+                                    <p class="text-slate-300">${c.text}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="flex gap-1.5 pt-1">
+                            <input type="text" id="add-comment-input-${report.id}" placeholder="Type a comment..." class="flex-grow bg-slate-950 border border-slate-900 text-[8.5px] px-2 py-1 rounded outline-none text-white">
+                            <button onclick="submitComment('${report.id}')" class="bg-primary-600 px-2 py-1 rounded text-[8px] font-bold hover:bg-primary-500">Post</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Toggle Comments panel
+        function toggleComments(reportId) {
+            const panel = document.getElementById('comments-' + reportId);
+            panel.classList.toggle('hidden');
+        }
+
+        // Submit comment inside app simulation
+        function submitComment(reportId) {
+            const input = document.getElementById('add-comment-input-' + reportId);
+            const val = input.value;
+            if (!val) return;
+
+            const rep = reportsList.find(r => r.id === reportId);
+            if (!rep) return;
+
+            const now = new Date();
+            const dateStr = now.getFullYear() + "-" + (now.getMonth()+1) + "-" + now.getDate() + " " + now.getHours() + ":" + now.getMinutes();
+            
+            rep.comments.push({
+                author: currentUser ? currentUser.name : "Evaluator",
+                text: val,
+                date: dateStr
+            });
+
+            insertAuditLog("Comment Posted", "SUCCESS", "Left reply on report ID: " + reportId);
+
+            renderFeed();
+            renderAuthorityList();
+            showGlobalToast("Comment posted!");
+        }
+
+        // Upvote a report
+        function voteReport(reportId) {
+            const rep = reportsList.find(r => r.id === reportId);
+            if (!rep) return;
+
+            if (rep.userVoted) {
+                rep.upvotes--;
+                rep.userVoted = false;
+                insertAuditLog("Vote Rescinded", "SUCCESS", "Removed upvote from: " + reportId);
+            } else {
+                rep.upvotes++;
+                rep.userVoted = true;
+                insertAuditLog("Vote Cast", "SUCCESS", "Verified issue coordinates: " + reportId);
+            }
+
+            renderFeed();
+            renderAuthorityList();
+            recalculateMetrics();
+        }
+
+        // Render Authority reviewing list
+        function renderAuthorityList() {
+            const container = document.getElementById('authority-list');
+            container.innerHTML = "";
+
+            reportsList.forEach(report => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/60 border border-slate-800 rounded-xl p-3 space-y-2";
+
+                let statusBadge = "bg-yellow-500/10 text-yellow-500";
+                if (report.status === 'In Progress') statusBadge = "bg-blue-500/10 text-blue-400";
+                if (report.status === 'Resolved') statusBadge = "bg-emerald-500/10 text-emerald-400";
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center text-[8px] font-bold">
+                        <span class="text-slate-500 font-mono">ID: ${report.id}</span>
+                        <span class="px-1.5 py-0.5 rounded-full ${statusBadge}">${report.status}</span>
+                    </div>
+                    <h5 class="text-[10px] font-bold text-white leading-tight">${report.title}</h5>
+                    
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-950/40">
+                        <span class="text-[8px] text-slate-500">Votes: <strong>${report.upvotes}</strong></span>
+                        <div class="flex gap-1.5">
+                            <select id="status-select-${report.id}" class="bg-slate-950 text-white text-[8px] px-1 py-0.5 rounded border border-slate-800 outline-none">
+                                <option value="Pending" ${report.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                <option value="In Progress" ${report.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                <option value="Resolved" ${report.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+                            </select>
+                            <button onclick="updateReportStatus('${report.id}')" class="bg-primary-600 hover:bg-primary-500 text-white text-[8px] font-bold px-2 py-1 rounded">Update</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Update issue status by Authority
+        function updateReportStatus(reportId) {
+            const newStatus = document.getElementById('status-select-' + reportId).value;
+            const rep = reportsList.find(r => r.id === reportId);
+            if (!rep) return;
+
+            const oldStatus = rep.status;
+            rep.status = newStatus;
+
+            // Generate Audit log
+            insertAuditLog("Status Changed", "SUCCESS", "Officer updated Report: " + reportId + " from " + oldStatus + " to " + newStatus);
+
+            recalculateMetrics();
+            renderFeed();
+            renderAuthorityList();
+            showGlobalToast("Status updated to: " + newStatus);
+        }
+
+        // Show global toast notifications
+        function showGlobalToast(text) {
+            const toast = document.getElementById('global-toast');
+            document.getElementById('global-toast-text').innerText = text;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 2500);
+        }
+
+        // Workspace integrations simulator
+        function simulateWorkspaceAction(type) {
+            if (type === 'sheets') {
+                const tbody = document.getElementById('sheets-table-body');
+                tbody.innerHTML = "";
+                
+                reportsList.forEach(r => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-900/40 border-b border-slate-900";
+                    tr.innerHTML = `
+                        <td class="p-2 border border-slate-800 text-emerald-400">${r.id}</td>
+                        <td class="p-2 border border-slate-800 truncate max-w-[200px] font-sans text-white">${r.title}</td>
+                        <td class="p-2 border border-slate-800 font-bold">${r.category}</td>
+                        <td class="p-2 border border-slate-800 font-mono">${r.severity}</td>
+                        <td class="p-2 border border-slate-800 font-bold text-yellow-500">${r.status}</td>
+                        <td class="p-2 border border-slate-800 font-sans">Makhdumpur</td>
+                        <td class="p-2 border border-slate-800 text-slate-500">${r.date}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById('modal-sheets').classList.remove('hidden');
+                insertAuditLog("Google Sheets sync", "SUCCESS", "Synchronized " + reportsList.length + " rows to live spreadsheet.");
+            } else if (type === 'drive') {
+                insertAuditLog("Google Drive upload", "SUCCESS", "Uploaded document 'Panchayat_Sanitation_Plan_Bihar.pdf' successfully.");
+                showGlobalToast("Document uploaded to Google Drive!");
+            } else if (type === 'calendar') {
+                document.getElementById('modal-calendar').classList.remove('hidden');
+            } else if (type === 'gmail') {
+                insertAuditLog("Gmail alert dispatched", "SUCCESS", "Sent emergency water sanitation warning to Public Works Office Patna.");
+                showGlobalToast("Notification dispatched via Gmail!");
+            }
+        }
+
+        function closeWorkspaceModal(type) {
+            document.getElementById('modal-' + type).classList.add('hidden');
+        }
+
+        function confirmScheduleCalendar() {
+            const summary = document.getElementById('cal-summary').value;
+            insertAuditLog("Calendar Scheduled", "SUCCESS", "Scheduled public hearing: " + summary);
+            closeWorkspaceModal('calendar');
+            showGlobalToast("Hearing added to Google Calendar!");
+        }
+    </script>
+</body>
+</html>

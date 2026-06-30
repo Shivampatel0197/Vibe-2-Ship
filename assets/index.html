@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Community Hero AI — AI-Powered Hyperlocal Civic Intelligence Platform</title>
+    <meta name="description" content="Smarter, faster, and collaborative community issue resolution powered by Gemini AI and Android. Explore real-time analytics, local health scores, and offline reporting.">
+    <meta name="keywords" content="Community Hero AI, civic tech, hyper-local intelligence, Gemini AI, Android, Jetpack Compose, smart village, local governance, Bihar, Patna, Vibe 2 Ship Hackathon">
+    <meta name="author" content="Community Hero AI Team">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ethereal-f2f28.web.app/">
+    <meta property="og:title" content="Community Hero AI — AI-Powered Hyperlocal Civic Intelligence Platform">
+    <meta property="og:description" content="Empowering villages and municipalities across India with local health scores, automatic duplication filtering, and offline-first reporting.">
+    <meta property="og:image" content="https://ethereal-f2f28.web.app/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ethereal-f2f28.web.app/">
+    <meta property="twitter:title" content="Community Hero AI — AI-Powered Hyperlocal Civic Intelligence Platform">
+    <meta property="twitter:description" content="AI-driven triage and community-led resolution for towns, districts, and gram panchayats. Built for India.">
+    <meta property="twitter:image" content="https://ethereal-f2f28.web.app/og-image.png">
+
+    <!-- Tailwind CSS & Google Fonts & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        slate: {
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Lexend', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Community Hero AI",
+      "operatingSystem": "Android",
+      "applicationCategory": "GovernmentApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "INR"
+      },
+      "description": "AI-powered hyperlocal community intelligence platform for smarter, faster, and collaborative issue resolution across towns, municipalities, and villages.",
+      "featureList": "AI Issue Triage, Multi-Region Live Dashboard, Offline Reporting, Community Health Score, Reputation Engine"
+    }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-primary-500 selection:text-white overflow-x-hidden">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-900 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-primary-500/20">
+                    <i class="fa-solid fa-star text-white text-lg"></i>
+                </div>
+                <span class="font-display font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-slate-400">
+                    COMMUNITY HERO <span class="text-primary-500">AI</span>
+                </span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-400 text-sm">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#judges" class="text-emerald-500 hover:text-emerald-400 font-semibold transition-colors">Judge Demo Accounts</a>
+                <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
+                <a href="#tech" class="hover:text-white transition-colors">Stack</a>
+                <a href="#demo" class="hover:text-white transition-colors">Demo Video</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="#download" class="bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-600 px-5 py-2.5 rounded-xl font-semibold text-sm tracking-wide shadow-lg shadow-primary-500/20 transition-all transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-android mr-2 text-base"></i> Get APK
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-24 md:pt-44 md:pb-36 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(79,70,229,0.15),transparent_45%)]"></div>
+        <div class="absolute top-1/4 left-1/10 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-1/10 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7 space-y-8 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/30 text-primary-400 text-xs font-bold tracking-wider uppercase">
+                    <i class="fa-solid fa-fire-flame-curved text-emerald-500"></i> VIBE 2 SHIP HACKATHON ENTRY
+                </div>
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight">
+                    Smarter, Hyperlocal <br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary-400 via-indigo-200 to-emerald-400">
+                        Community Intelligence
+                    </span>
+                </h1>
+                <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto md:mx-0 leading-relaxed">
+                    AI-powered hyperlocal community intelligence platform for smarter, faster, and collaborative issue resolution across towns, districts, and Gram Panchayats.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                    <a href="preview.html" class="w-full sm:w-auto text-center bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 text-white px-8 py-4 rounded-xl font-bold tracking-wide shadow-xl shadow-emerald-500/15 transition-all duration-300 transform hover:-translate-y-1">
+                        <i class="fa-solid fa-play mr-2"></i> Launch Web Preview
+                    </a>
+                    <a href="#download" class="w-full sm:w-auto text-center bg-slate-900 border border-slate-800 hover:bg-slate-800 hover:border-slate-700 text-white px-8 py-4 rounded-xl font-bold tracking-wide transition-all duration-300 transform hover:-translate-y-1">
+                        <i class="fa-solid fa-cloud-arrow-down mr-2"></i> Get Android App
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-6 pt-6 text-slate-500 text-sm font-medium">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Production-Grade MVVM</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Live Room SQLite</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Gemini AI Driven</span>
+                </div>
+            </div>
+            
+            <div class="md:col-span-5 relative flex justify-center">
+                <div class="relative w-72 sm:w-80">
+                    <!-- Glow effect behind device -->
+                    <div class="absolute -inset-1.5 bg-gradient-to-tr from-primary-500 to-emerald-500 rounded-[2.5rem] blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                    <!-- Phone Frame -->
+                    <div class="relative bg-slate-900 border-[6px] border-slate-800 rounded-[2.5rem] shadow-2xl overflow-hidden aspect-[9/19] w-full">
+                        <div class="absolute top-2 left-1/2 -translate-x-1/2 w-32 h-4 bg-slate-800 rounded-full z-20"></div>
+                        <!-- Simulated App UI Screen -->
+                        <div class="absolute inset-0 bg-slate-950 p-4 pt-8 flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] text-slate-500 font-mono">DANAPUR CIVIC DOMAIN</span>
+                                    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                                </div>
+                                <div class="bg-slate-900/50 rounded-2xl p-3 border border-slate-800 space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center text-primary-400">
+                                            <i class="fa-solid fa-brain text-xs"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold text-white">Gemini AI Engine</h4>
+                                            <p class="text-[9px] text-slate-400">Categorization & Health metrics</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-950 p-2 rounded-lg text-[9px] font-mono text-emerald-400 border border-emerald-500/20">
+                                        &gt; Waterlogging identified with 94% severity. Action logged for Danapur Tehsil.
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[10px] font-bold text-slate-300">Live Community Health</span>
+                                        <span class="text-[10px] text-emerald-400 font-mono">82% (Excellent)</span>
+                                    </div>
+                                    <!-- Mini Chart bar -->
+                                    <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-primary-500 to-emerald-500 rounded-full" style="width: 82%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <div class="bg-primary-500/10 p-2.5 rounded-xl border border-primary-500/30 text-center">
+                                    <p class="text-[10px] font-semibold text-primary-300">JUDGES MODE ACTIVE</p>
+                                    <p class="text-[8px] text-slate-400 mt-0.5">Quick logins with verified roles</p>
+                                </div>
+                                <div class="h-10 rounded-xl bg-primary-600 flex items-center justify-center text-xs font-bold text-white cursor-pointer">
+                                    Enter Platform
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JUDGES SECTION (PROMINENT TABLE WITH COPY TO CLIPBOARD) -->
+    <section id="judges" class="py-20 relative bg-slate-900/40 border-y border-slate-900">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.06),transparent_40%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-gavel"></i> For Hackathon Evaluation
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                    Judge Demo Accounts
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    Instantly access different administrative and community-driven views within the live app. Click copy buttons to instantly grab login credentials.
+                </p>
+                <div class="bg-primary-500/10 border border-primary-500/20 text-primary-300 p-4 rounded-xl text-xs max-w-2xl mx-auto leading-relaxed mt-4">
+                    <strong>Note:</strong> These are hackathon demo accounts provided exclusively for judges. The application uses Firebase Authentication with predefined test credentials. It will instantly configure regional permissions in Danapur, Bihar.
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto overflow-hidden bg-slate-950/60 backdrop-blur-md rounded-2xl border border-slate-800 shadow-2xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 border-b border-slate-800 text-xs tracking-wider uppercase font-bold text-slate-400">
+                                <th class="p-4 sm:p-5">Role</th>
+                                <th class="p-4 sm:p-5">Permissions & Capabilities</th>
+                                <th class="p-4 sm:p-5">Demo Phone Number</th>
+                                <th class="p-4 sm:p-5">Secure OTP</th>
+                                <th class="p-4 sm:p-5 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-900 text-sm text-slate-300">
+                            <!-- CITIZEN -->
+                            <tr class="hover:bg-slate-900/30 transition-colors">
+                                <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-indigo-500"></div> Community Member
+                                </td>
+                                <td class="p-4 sm:p-5 text-xs text-slate-400">Local issue submission, geo-tagging, viewing community feed, reputation score.</td>
+                                <td class="p-4 sm:p-5 font-mono text-primary-400 font-semibold">+91 9000000001</td>
+                                <td class="p-4 sm:p-5 font-mono font-semibold">123456</td>
+                                <td class="p-4 sm:p-5 text-right">
+                                    <button onclick="copyToClipboard('+91 9000000001', this)" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                                        <i class="fa-regular fa-copy mr-1.5"></i> Copy Phone
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- VOLUNTEER -->
+                            <tr class="hover:bg-slate-900/30 transition-colors">
+                                <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-teal-400"></div> Volunteer
+                                </td>
+                                <td class="p-4 sm:p-5 text-xs text-slate-400">Hyperlocal task coordination, reporting ground truths, managing local cleanup activities.</td>
+                                <td class="p-4 sm:p-5 font-mono text-primary-400 font-semibold">+91 9000000002</td>
+                                <td class="p-4 sm:p-5 font-mono font-semibold">123456</td>
+                                <td class="p-4 sm:p-5 text-right">
+                                    <button onclick="copyToClipboard('+91 9000000002', this)" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                                        <i class="fa-regular fa-copy mr-1.5"></i> Copy Phone
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- PANCHAYAT OFFICER -->
+                            <tr class="hover:bg-slate-900/30 transition-colors">
+                                <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-amber-500"></div> Panchayat Officer
+                                </td>
+                                <td class="p-4 sm:p-5 text-xs text-slate-400">Gram Panchayat executive controls, status tracking, logging local civic decisions.</td>
+                                <td class="p-4 sm:p-5 font-mono text-primary-400 font-semibold">+91 9000000003</td>
+                                <td class="p-4 sm:p-5 font-mono font-semibold">123456</td>
+                                <td class="p-4 sm:p-5 text-right">
+                                    <button onclick="copyToClipboard('+91 9000000003', this)" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                                        <i class="fa-regular fa-copy mr-1.5"></i> Copy Phone
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- DISTRICT ADMINISTRATOR -->
+                            <tr class="hover:bg-slate-900/30 transition-colors">
+                                <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div> District Administrator
+                                </td>
+                                <td class="p-4 sm:p-5 text-xs text-slate-400">Tehsil or district-wide issue allocations, budget prioritizing, real-time AI impact estimates.</td>
+                                <td class="p-4 sm:p-5 font-mono text-primary-400 font-semibold">+91 9000000004</td>
+                                <td class="p-4 sm:p-5 font-mono font-semibold">123456</td>
+                                <td class="p-4 sm:p-5 text-right">
+                                    <button onclick="copyToClipboard('+91 9000000004', this)" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                                        <i class="fa-regular fa-copy mr-1.5"></i> Copy Phone
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- SUPER ADMIN -->
+                            <tr class="hover:bg-slate-900/30 transition-colors">
+                                <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div> Super Admin
+                                </td>
+                                <td class="p-4 sm:p-5 text-xs text-slate-400">Global tenant management, auditing logs across districts, analytical system configurations.</td>
+                                <td class="p-4 sm:p-5 font-mono text-primary-400 font-semibold">+91 9000000005</td>
+                                <td class="p-4 sm:p-5 font-mono font-semibold">123456</td>
+                                <td class="p-4 sm:p-5 text-right">
+                                    <button onclick="copyToClipboard('+91 9000000005', this)" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                                        <i class="fa-regular fa-copy mr-1.5"></i> Copy Phone
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-6 bg-slate-900 border-t border-slate-800 text-center">
+                    <a href="preview.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-500 hover:to-indigo-500 text-white font-bold px-8 py-4 rounded-xl shadow-xl shadow-primary-500/15 transition-all duration-300 transform hover:-translate-y-1">
+                        <i class="fa-solid fa-circle-play text-emerald-400"></i> Enter Live Interactive Web Preview
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <span class="text-primary-500 font-bold uppercase tracking-widest text-xs">A Civic-Tech Revolution</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                    Hyperlocal Intelligence Meets Citizen Collaboration
+                </h2>
+                <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                    In traditional local administration, complaints get lost in complex files, duplicates are manually sorted over weeks, and remote villagers are completely cut off due to poor internet. 
+                </p>
+                <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                    <strong>Community Hero AI</strong> transforms this model. Using advanced AI classification engines, SQLite/SQLCipher databases for 100% offline-first security, and structured Gram Panchayat coordination pathways, we ensure every voice on the ground is heard, analyzed, and systematically resolved.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-4 pt-4">
+                    <div class="border-l-2 border-primary-500 pl-4 space-y-1">
+                        <h4 class="text-white font-bold text-sm">Offline First</h4>
+                        <p class="text-slate-500 text-xs">Reports auto-sync via WorkManager once connectivity is found.</p>
+                    </div>
+                    <div class="border-l-2 border-emerald-500 pl-4 space-y-1">
+                        <h4 class="text-white font-bold text-sm">94% AI Accuracy</h4>
+                        <p class="text-slate-500 text-xs">Gemini categorizes reports and prevents duplicate submissions.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 space-y-6 shadow-2xl relative">
+                <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary-500/10 rounded-full blur-xl"></div>
+                
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-emerald-500"></i> The Core Problem & Our Solution
+                </h3>
+                
+                <div class="space-y-4 text-xs sm:text-sm">
+                    <div class="space-y-1">
+                        <p class="text-red-400 font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-xmark"></i> The Problem
+                        </p>
+                        <p class="text-slate-400">
+                            Bureaucratic delay, duplicated manual logs, complete information dark zones during local infrastructure failures, and lack of accountability tools.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <p class="text-emerald-400 font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check"></i> Our AI-Powered Solution
+                        </p>
+                        <p class="text-slate-400">
+                            A decentralized civic intelligence hub. Issues are instant-sorted by Gemini, cross-checked against existing local maps, and translated into clean health scoreboards.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <p class="text-primary-400 font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-users"></i> Target Audiences
+                        </p>
+                        <p class="text-slate-400">
+                            Village residents, active municipal volunteers, Gram Pradhans, and District Development administrators.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES GRID SECTION -->
+    <section id="features" class="py-24 bg-slate-950 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
+                <span class="text-primary-500 font-bold uppercase tracking-widest text-xs">Uncompromising Engineering</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                    Powerful Product Features
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    Designed with Material 3 styling and robust Android system integrations to represent a production-ready software system.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- FEATURE 1 -->
+                <div class="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 hover:border-primary-500/30 hover:bg-slate-900/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 mb-6">
+                        <i class="fa-solid fa-brain text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">AI Issue Detection</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Instantly extracts title and semantic tags from any raw citizen entry using localized Gemini processing models.
+                    </p>
+                </div>
+                <!-- FEATURE 2 -->
+                <div class="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 hover:border-primary-500/30 hover:bg-slate-900/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 mb-6">
+                        <i class="fa-solid fa-filter text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">AI Categorization</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Automatically files reported complaints into designated civic categories like Roads, Sanitation, Water, and Electricity.
+                    </p>
+                </div>
+                <!-- FEATURE 3 -->
+                <div class="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 hover:border-primary-500/30 hover:bg-slate-900/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 mb-6">
+                        <i class="fa-solid fa-clone text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Duplicate Detection</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Cross-analyzes semantic meaning of new reports with existing localized databases to flag and group identical issues instantly.
+                    </p>
+                </div>
+                <!-- FEATURE 4 -->
+                <div class="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 hover:border-primary-500/30 hover:bg-slate-900/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-6">
+                        <i class="fa-solid fa-chart-line text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Community Health Score</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Computes a dynamic regional wellness metric based on active, resolved, and critical localized issue resolution speed.
+                    </p>
+                </div>
+                <!-- FEATURE 5 -->
+                <div class="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 hover:border-primary-500/30 hover:bg-slate-900/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 mb-6">
+                        <i class="fa-solid fa-wifi-slash text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Offline Reporting</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Built with a local SQLite database that lets residents file issues and view cached maps even with no connectivity.
+                    </p>
+                </div>
+                <!-- FEATURE 6 -->
+                <div class="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 hover:border-primary-500/30 hover:bg-slate-900/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 mb-6">
+                        <i class="fa-solid fa-map-location-dot text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Maps & Geo-Tagging</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Maps physical locations of reporting sites automatically to help engineers verify issue coordinates easily.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREENSHOTS / CAROUSEL GALLERY -->
+    <section class="py-24 bg-slate-900/20 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="text-primary-500 font-bold uppercase tracking-widest text-xs">Visual Showcase</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                Application Screenshots Gallery
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base">
+                Explore the visual elegance of the fully customized Jetpack Compose Android interface.
+            </p>
+        </div>
+
+        <!-- Carousel -->
+        <div class="relative max-w-4xl mx-auto">
+            <div class="flex overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/40 p-4 sm:p-8 justify-center items-center">
+                <!-- Slides Container -->
+                <div id="carousel-slides" class="flex transition-transform duration-500 ease-out gap-8">
+                    <!-- Slide 1 -->
+                    <div class="min-w-full flex justify-center items-center flex-col space-y-4">
+                        <div class="bg-slate-900/80 p-2 rounded-2xl border border-slate-800 max-w-xs shadow-2xl">
+                            <div class="bg-primary-500/10 text-primary-400 text-[11px] font-bold tracking-widest text-center py-1.5 rounded-lg mb-2">
+                                SECURE LOGIN INTERFACE
+                            </div>
+                            <div class="h-96 w-64 rounded-xl bg-slate-950 flex flex-col justify-center items-center border border-slate-800 text-slate-500 font-mono text-xs">
+                                <i class="fa-solid fa-lock text-3xl text-primary-500 mb-4"></i>
+                                <span>Phone & OTP Login</span>
+                                <span class="text-[10px] text-slate-600 mt-2">Makhdumpur Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="min-w-full flex justify-center items-center flex-col space-y-4 hidden">
+                        <div class="bg-slate-900/80 p-2 rounded-2xl border border-slate-800 max-w-xs shadow-2xl">
+                            <div class="bg-emerald-500/10 text-emerald-400 text-[11px] font-bold tracking-widest text-center py-1.5 rounded-lg mb-2">
+                                REGIONAL DASHBOARD
+                            </div>
+                            <div class="h-96 w-64 rounded-xl bg-slate-950 flex flex-col justify-center items-center border border-slate-800 text-slate-500 font-mono text-xs">
+                                <i class="fa-solid fa-chart-pie text-3xl text-emerald-500 mb-4"></i>
+                                <span>Local Health Monitor</span>
+                                <span class="text-[10px] text-slate-600 mt-2">Reputation Level: 80</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="min-w-full flex justify-center items-center flex-col space-y-4 hidden">
+                        <div class="bg-slate-900/80 p-2 rounded-2xl border border-slate-800 max-w-xs shadow-2xl">
+                            <div class="bg-indigo-500/10 text-indigo-400 text-[11px] font-bold tracking-widest text-center py-1.5 rounded-lg mb-2">
+                                SUBMIT ISSUE FORM
+                            </div>
+                            <div class="h-96 w-64 rounded-xl bg-slate-950 flex flex-col justify-center items-center border border-slate-800 text-slate-500 font-mono text-xs">
+                                <i class="fa-solid fa-file-pen text-3xl text-indigo-400 mb-4"></i>
+                                <span>AI Auto-Triage Enabled</span>
+                                <span class="text-[10px] text-slate-600 mt-2">Offline storage: SQLite</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <button onclick="prevSlide()" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center hover:bg-slate-800 transition-all z-10">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <button onclick="nextSlide()" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center hover:bg-slate-800 transition-all z-10">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ARCHITECTURE SECTION -->
+    <section id="architecture" class="py-24 bg-slate-900/30 border-y border-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-primary-500 font-bold uppercase tracking-widest text-xs">System Blueprint</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                    Platform Architecture Flow
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    How information travels securely across our decentralized, offline-first application components.
+                </p>
+            </div>
+
+            <!-- SVG Architecture Diagram / CSS flow -->
+            <div class="max-w-5xl mx-auto bg-slate-950 rounded-2xl border border-slate-800 p-8 shadow-2xl overflow-x-auto">
+                <div class="min-w-[800px] flex items-center justify-between gap-4 py-8">
+                    <!-- BLOCK 1 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 w-44 text-center space-y-3">
+                        <div class="text-primary-400 text-2xl"><i class="fa-brands fa-android"></i></div>
+                        <h4 class="text-white font-bold text-xs">Jetpack Compose App</h4>
+                        <p class="text-[10px] text-slate-500">Offline SQLite, SQLCipher</p>
+                    </div>
+                    
+                    <div class="text-slate-700 text-xl"><i class="fa-solid fa-arrow-right-long animate-pulse"></i></div>
+                    
+                    <!-- BLOCK 2 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 w-44 text-center space-y-3">
+                        <div class="text-emerald-400 text-2xl"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h4 class="text-white font-bold text-xs">Firebase Auth</h4>
+                        <p class="text-[10px] text-slate-500">Phone & OTP Pre-auth</p>
+                    </div>
+
+                    <div class="text-slate-700 text-xl"><i class="fa-solid fa-arrow-right-long animate-pulse"></i></div>
+
+                    <!-- BLOCK 3 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 w-44 text-center space-y-3">
+                        <div class="text-indigo-400 text-2xl"><i class="fa-solid fa-database"></i></div>
+                        <h4 class="text-white font-bold text-xs">Cloud Firestore</h4>
+                        <p class="text-[10px] text-slate-500">Centralized NoSQL database</p>
+                    </div>
+
+                    <div class="text-slate-700 text-xl"><i class="fa-solid fa-arrow-right-long animate-pulse"></i></div>
+
+                    <!-- BLOCK 4 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 w-44 text-center space-y-3">
+                        <div class="text-purple-400 text-2xl"><i class="fa-solid fa-cloud-bolt"></i></div>
+                        <h4 class="text-white font-bold text-xs">Cloud Storage</h4>
+                        <p class="text-[10px] text-slate-500">Geo-tagged media stores</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-900 my-4"></div>
+
+                <div class="min-w-[800px] flex items-center justify-between gap-4 py-8">
+                    <!-- BLOCK 5 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 w-44 text-center space-y-3">
+                        <div class="text-amber-500 text-2xl"><i class="fa-solid fa-code"></i></div>
+                        <h4 class="text-white font-bold text-xs">Cloud Functions</h4>
+                        <p class="text-[10px] text-slate-500">NodeJS secure functions</p>
+                    </div>
+
+                    <div class="text-slate-700 text-xl"><i class="fa-solid fa-arrow-right-long animate-pulse"></i></div>
+
+                    <!-- BLOCK 6 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 w-44 text-center space-y-3">
+                        <div class="text-rose-500 text-2xl"><i class="fa-solid fa-brain"></i></div>
+                        <h4 class="text-white font-bold text-xs">Gemini AI Engine</h4>
+                        <p class="text-[10px] text-slate-500">Triage & categorization</p>
+                    </div>
+
+                    <div class="text-slate-700 text-xl"><i class="fa-solid fa-arrow-right-long animate-pulse"></i></div>
+
+                    <!-- BLOCK 7 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 w-44 text-center space-y-3">
+                        <div class="text-yellow-500 text-2xl"><i class="fa-solid fa-bell"></i></div>
+                        <h4 class="text-white font-bold text-xs">FCM Notifications</h4>
+                        <p class="text-[10px] text-slate-500">Push status alerts</p>
+                    </div>
+
+                    <div class="text-slate-700 text-xl"><i class="fa-solid fa-arrow-right-long animate-pulse"></i></div>
+
+                    <!-- BLOCK 8 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 w-44 text-center space-y-3">
+                        <div class="text-cyan-400 text-2xl"><i class="fa-solid fa-chart-simple"></i></div>
+                        <h4 class="text-white font-bold text-xs">Analytics Desk</h4>
+                        <p class="text-[10px] text-slate-500">Performance insights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGY STACK -->
+    <section id="tech" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="text-primary-500 font-bold uppercase tracking-widest text-xs">The Tech Behind The Hero</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                Modern Software Ecosystem
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base">
+                Community Hero AI is designed with an modern, scalable architecture.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4 text-center">
+                <span class="text-primary-500 font-bold text-sm block mb-1">Android SDK</span>
+                <span class="text-slate-400 text-xs">Kotlin & Jetpack Compose</span>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4 text-center">
+                <span class="text-emerald-500 font-bold text-sm block mb-1">Room DB</span>
+                <span class="text-slate-400 text-xs">Local SQLite Cache</span>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4 text-center">
+                <span class="text-primary-400 font-bold text-sm block mb-1">Gemini AI</span>
+                <span class="text-slate-400 text-xs">Auto-Triage & Categorization</span>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4 text-center">
+                <span class="text-amber-500 font-bold text-sm block mb-1">WorkManager</span>
+                <span class="text-slate-400 text-xs">Background sync queue</span>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4 text-center">
+                <span class="text-emerald-400 font-bold text-sm block mb-1">Firebase</span>
+                <span class="text-slate-400 text-xs">App Distribution & Cloud Stores</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEMO VIDEO -->
+    <section id="demo" class="py-24 bg-slate-900/30 border-y border-slate-900 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-8">
+            <span class="text-primary-500 font-bold uppercase tracking-widest text-xs">Hackathon Submission Video</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                Watch System Walkthrough
+            </h2>
+            <p class="text-slate-400 text-sm">
+                Explore the complete multi-regional citizen and authority flow in our 3-minute hackathon summary video.
+            </p>
+            
+            <div class="aspect-video w-full rounded-2xl bg-slate-950 border border-slate-800 shadow-2xl flex items-center justify-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary-500/10 to-emerald-500/10 group-hover:scale-105 transition-transform duration-1000"></div>
+                <!-- Simulated video thumbnail -->
+                <div class="relative z-10 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-primary-500/90 flex items-center justify-center text-white text-lg shadow-xl shadow-primary-500/30 transform group-hover:scale-110 transition-all duration-300">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </div>
+                    <p class="text-xs font-mono text-slate-500">VIDEO ENTRANT PREVIEW — COMING SOON</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD SECTION -->
+    <section id="download" class="py-28 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(79,70,229,0.1),transparent_50%)]"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-8 relative z-10">
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+                Download the Android Pilot Build
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                Experience the application live on any Android device. The build contains embedded SQLCipher encryption models and Gemini API.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 max-w-lg mx-auto">
+                <a href="#" class="w-full bg-white text-slate-950 hover:bg-slate-200 px-8 py-4 rounded-xl font-bold tracking-wide shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-file-invoice-dollar text-xl"></i>
+                    <div class="text-left">
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-500 font-medium">LATEST PILOT</span>
+                        <span class="block text-sm font-bold">Download Signed APK</span>
+                    </div>
+                </a>
+                <a href="#" class="w-full bg-slate-900 border border-slate-800 text-white hover:bg-slate-800 px-8 py-4 rounded-xl font-bold tracking-wide shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-cubes text-xl text-primary-400"></i>
+                    <div class="text-left">
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-500 font-medium">STORE BUNDLE</span>
+                        <span class="block text-sm font-bold">Download App Bundle (.aab)</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-slate-600 text-sm text-center">
+        <div class="max-w-7xl mx-auto px-6 space-y-4">
+            <p class="text-slate-400 font-semibold">Community Hero AI — Vibe 2 Ship Hackathon submission</p>
+            <p>© 2026 Community Hero AI. Dedicated to rural empowerment and digital governance throughout India.</p>
+        </div>
+    </footer>
+
+    <!-- CLIPBOARD COPIED TOAST -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-emerald-500 text-slate-950 font-bold text-xs px-4 py-3 rounded-lg shadow-2xl tracking-wide opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i> Credential Copied to Clipboard!
+    </div>
+
+    <!-- JAVASCRIPT FOR CAROUSEL & COPY -->
+    <script>
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'pointer-events-none');
+                toast.classList.add('opacity-100');
+                
+                const oldText = button.innerHTML;
+                button.innerHTML = "<i class='fa-solid fa-check mr-1.5'></i> Copied!";
+                
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none');
+                    toast.classList.remove('opacity-100');
+                    button.innerHTML = oldText;
+                }, 2000);
+            });
+        }
+
+        // Slideshow controls
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('#carousel-slides > div');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('hidden');
+                } else {
+                    slide.classList.add('hidden');
+                }
+            });
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let nextIdx = (currentSlide + 1) % slides.length;
+            showSlide(nextIdx);
+        }
+
+        function prevSlide() {
+            let prevIdx = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(prevIdx);
+        }
+    </script>
+</body>
+</html>

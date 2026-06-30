@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Premium White Shield Outer -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 54,22 Q 74,22 84,27 Q 84,57 54,87 Q 24,57 24,27 Q 34,22 54,22 Z" />
+        
+    <!-- Centered Golden Star Emblem -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M 54,34 L 58,45 L 69,45 L 60,52 L 63,63 L 54,56 L 45,63 L 48,52 L 39,45 L 50,45 Z" />
+</vector>

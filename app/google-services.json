@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "377981977393",
+    "project_id": "ethereal-f2f28",
+    "storage_bucket": "ethereal-f2f28.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:377981977393:android:46bf60320b86d770146610",
+        "android_client_info": {
+          "package_name": "com.aistudio.communityhero.gkhyt"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "377981977393-kbgdnclcj14g0th0kkb89q8m9qjlf9i3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjcqLagBj6bEA4WettAf-kv_esRyaXdjQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "377981977393-kbgdnclcj14g0th0kkb89q8m9qjlf9i3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

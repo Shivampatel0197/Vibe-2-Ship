@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ethereal-f2f28.web.app/sitemap.xml

@@ -9,6 +9,20 @@ plugins {
   alias(libs.plugins.google.services)
 }
 
+val templateFile = file("google-services.json.template")
+if (templateFile.exists()) {
+    val envFile = rootProject.file(".env")
+    val envProps = java.util.Properties()
+    if (envFile.exists()) {
+        envFile.inputStream().use { envProps.load(it) }
+    }
+    val apiKey = envProps.getProperty("FIREBASE_API_KEY") ?: System.getenv("FIREBASE_API_KEY") ?: "YOUR_API_KEY"
+    
+    var content = templateFile.readText()
+    content = content.replace("YOUR_API_KEY", apiKey)
+    file("google-services.json").writeText(content)
+}
+
 android {
   namespace = "com.example"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
